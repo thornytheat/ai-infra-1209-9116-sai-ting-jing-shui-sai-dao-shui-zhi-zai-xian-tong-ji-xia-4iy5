@@ -1,0 +1,23 @@
+services:
+  rowing-lane-rank:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "22116:8000"
+    environment:
+      ROWING_DB_PATH: /app/data/rowing_lane_rank.sqlite3
+      ROWING_POLICY_PATH: /app/configs/regatta_course_policy.json
+      ROWING_LANES_SEED_PATH: /app/configs/rowing_lanes_seed.json
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).status == 200 else 1)"
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 3s

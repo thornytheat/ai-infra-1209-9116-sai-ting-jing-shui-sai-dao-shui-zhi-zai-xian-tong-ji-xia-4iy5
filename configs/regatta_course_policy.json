@@ -1,0 +1,49 @@
+{
+  "policy_name": "regatta-flatwater-baseline",
+  "version_no": 1,
+  "temperature": 1.25,
+  "ood_energy_threshold": -0.35,
+  "ood_z_norm_limit": 4.2,
+  "max_consecutive_same_shell": 1,
+  "sliding_window_size": 3,
+  "diversity_penalty": 0.65,
+  "target_slot_count": 6,
+  "shell_quotas": {
+    "1x": 0.30,
+    "2x": 0.25,
+    "4-": 0.25,
+    "8+": 0.20
+  },
+  "class_sensitivity": {
+    "1x": {"crosswind_w": 0.95, "chop_w": 0.85, "drag_w": 0.55},
+    "2x": {"crosswind_w": 0.78, "chop_w": 0.72, "drag_w": 0.50},
+    "4-": {"crosswind_w": 0.58, "chop_w": 0.52, "drag_w": 0.45},
+    "8+": {"crosswind_w": 0.40, "chop_w": 0.35, "drag_w": 0.40}
+  },
+  "maintenance_windows": [
+    {
+      "window_id": "ALGAE-MW-01",
+      "lane_id": "LANE-01",
+      "maint_kind": "algae_harvester",
+      "maint_start_utc": "2026-05-10T06:00:00Z",
+      "maint_end_utc": "2026-05-10T08:00:00Z",
+      "harvester_vessel": "Harvester-QingZao-01"
+    },
+    {
+      "window_id": "ALGAE-MW-02",
+      "lane_id": "LANE-04",
+      "maint_kind": "algae_harvester",
+      "maint_start_utc": "2026-05-10T08:00:00Z",
+      "maint_end_utc": "2026-05-10T10:00:00Z",
+      "harvester_vessel": "Harvester-QingZao-02"
+    },
+    {
+      "window_id": "BUOY-MW-03",
+      "lane_id": "LANE-07",
+      "maint_kind": "buoy_repair",
+      "maint_start_utc": "2026-05-10T07:30:00Z",
+      "maint_end_utc": "2026-05-10T09:00:00Z",
+      "harvester_vessel": "BuoyRig-03"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "dataset": "algae_dirty_windows_v1",
+  "offset_stress_samples": [
+    {"candidate_id": "OFF-1", "crosswind_mps": 100000.0001, "water_chop_mm": 100000.0002, "buoy_drag_coeff": 100000.0001},
+    {"candidate_id": "OFF-2", "crosswind_mps": 100000.0003, "water_chop_mm": 100000.0005, "buoy_drag_coeff": 100000.0002},
+    {"candidate_id": "OFF-3", "crosswind_mps": 100000.0005, "water_chop_mm": 100000.0008, "buoy_drag_coeff": 100000.0004},
+    {"candidate_id": "OFF-4", "crosswind_mps": 100000.0002, "water_chop_mm": 100000.0004, "buoy_drag_coeff": 100000.0003}
+  ],
+  "constant_feature_samples": [
+    {"candidate_id": "CONST-1", "crosswind_mps": 2.5, "water_chop_mm": 30.0, "buoy_drag_coeff": 0.2},
+    {"candidate_id": "CONST-2", "crosswind_mps": 2.5, "water_chop_mm": 30.0, "buoy_drag_coeff": 0.2},
+    {"candidate_id": "CONST-3", "crosswind_mps": 2.5, "water_chop_mm": 30.0, "buoy_drag_coeff": 0.2}
+  ],
+  "queries": [
+    {
+      "query_id": "Q-DIRTY-DEGRADED-01",
+      "dispatcher_id": "ops-audit-01",
+      "session_label": "Degraded-Hydro-And-Boundary",
+      "slot_start_utc": "2026-05-10T07:59:59Z",
+      "slot_end_utc": "2026-05-10T09:15:00Z",
+      "target_slot_count": 4,
+      "candidates": [
+        {
+          "candidate_id": "BAD-SHELL-01",
+          "lane_id": "LANE-02",
+          "shell_class": "dragon_boat_22",
+          "crosswind_mps": 2.0,
+          "water_chop_mm": 25.0,
+          "buoy_drag_coeff": 0.18,
+          "buoy_spacing_m": 12.5
+        },
+        {
+          "candidate_id": "BAD-SPACING-02",
+          "lane_id": "LANE-03",
+          "shell_class": "1x",
+          "crosswind_mps": 2.0,
+          "water_chop_mm": 25.0,
+          "buoy_drag_coeff": 0.18,
+          "buoy_spacing_m": 2.0
+        },
+        {
+          "candidate_id": "OOD-SQUALL-03",
+          "lane_id": "LANE-05",
+          "shell_class": "1x",
+          "crosswind_mps": 24.5,
+          "headwind_mps": 18.0,
+          "water_chop_mm": 390.0,
+          "buoy_drag_coeff": 2.8,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.15,
+          "base_affinity": 0.20,
+          "relevance_label": 0
+        },
+        {
+          "candidate_id": "MAINT-HIT-L1",
+          "lane_id": "LANE-01",
+          "shell_class": "2x",
+          "crosswind_mps": 1.8,
+          "water_chop_mm": 22.0,
+          "buoy_drag_coeff": 0.15,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.90,
+          "base_affinity": 0.87,
+          "relevance_label": 1
+        },
+        {
+          "candidate_id": "VALID-L2",
+          "lane_id": "LANE-02",
+          "shell_class": "1x",
+          "crosswind_mps": 2.1,
+          "water_chop_mm": 24.0,
+          "buoy_drag_coeff": 0.16,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.88,
+          "base_affinity": 0.85,
+          "relevance_label": 3
+        },
+        {
+          "candidate_id": "VALID-L3",
+          "lane_id": "LANE-03",
+          "shell_class": "2x",
+          "crosswind_mps": 2.3,
+          "water_chop_mm": 26.0,
+          "buoy_drag_coeff": 0.17,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.85,
+          "base_affinity": 0.83,
+          "relevance_label": 2
+        },
+        {
+          "candidate_id": "VALID-L6",
+          "lane_id": "LANE-06",
+          "shell_class": "4-",
+          "crosswind_mps": 2.7,
+          "water_chop_mm": 29.0,
+          "buoy_drag_coeff": 0.19,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.80,
+          "base_affinity": 0.81,
+          "relevance_label": 2
+        },
+        {
+          "candidate_id": "VALID-L8",
+          "lane_id": "LANE-08",
+          "shell_class": "8+",
+          "crosswind_mps": 3.1,
+          "water_chop_mm": 32.0,
+          "buoy_drag_coeff": 0.21,
+          "buoy_spacing_m": 12.0,
+          "shelter_index": 0.78,
+          "base_affinity": 0.79,
+          "relevance_label": 3
+        }
+      ]
+    }
+  ]
+}

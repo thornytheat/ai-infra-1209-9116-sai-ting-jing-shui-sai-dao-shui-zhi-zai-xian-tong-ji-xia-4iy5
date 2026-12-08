@@ -1,0 +1,24 @@
+{
+  "course_name": "EastLake-2000m-Flatwater",
+  "buoy_standard_m": 12.5,
+  "baseline_samples": [
+    {"crosswind_mps": 1.8, "water_chop_mm": 22.0, "buoy_drag_coeff": 0.14},
+    {"crosswind_mps": 2.4, "water_chop_mm": 28.0, "buoy_drag_coeff": 0.18},
+    {"crosswind_mps": 3.1, "water_chop_mm": 35.0, "buoy_drag_coeff": 0.21},
+    {"crosswind_mps": 1.2, "water_chop_mm": 18.0, "buoy_drag_coeff": 0.12},
+    {"crosswind_mps": 4.0, "water_chop_mm": 42.0, "buoy_drag_coeff": 0.27},
+    {"crosswind_mps": 2.7, "water_chop_mm": 30.0, "buoy_drag_coeff": 0.19},
+    {"crosswind_mps": 3.6, "water_chop_mm": 38.0, "buoy_drag_coeff": 0.24},
+    {"crosswind_mps": 2.1, "water_chop_mm": 25.0, "buoy_drag_coeff": 0.16}
+  ],
+  "lanes": [
+    {"lane_id": "LANE-01", "sector": "North-2000m", "buoy_spacing_m": 12.5, "shelter_index": 0.90},
+    {"lane_id": "LANE-02", "sector": "North-2000m", "buoy_spacing_m": 12.5, "shelter_index": 0.88},
+    {"lane_id": "LANE-03", "sector": "Center-2000m", "buoy_spacing_m": 12.5, "shelter_index": 0.85},
+    {"lane_id": "LANE-04", "sector": "Center-2000m", "buoy_spacing_m": 12.5, "shelter_index": 0.82},
+    {"lane_id": "LANE-05", "sector": "Center-2000m", "buoy_spacing_m": 12.5, "shelter_index": 0.79},
+    {"lane_id": "LANE-06", "sector": "South-2000m", "buoy_spacing_m": 12.5, "shelter_index": 0.76},
+    {"lane_id": "LANE-07", "sector": "South-2000m", "buoy_spacing_m": 10.0, "shelter_index": 0.72},
+    {"lane_id": "LANE-08", "sector": "South-2000m", "buoy_spacing_m": 10.0, "shelter_index": 0.68}
+  ]
+}
