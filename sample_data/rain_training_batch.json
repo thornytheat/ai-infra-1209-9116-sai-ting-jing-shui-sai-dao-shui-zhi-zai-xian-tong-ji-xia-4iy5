@@ -1,0 +1,1004 @@
+{
+  "schema": "rowing_lane_rank.training_batch.v1",
+  "batch_id": "TRAIN-20260510-RAIN-LAKE",
+  "course_id": "EastLake-2000m-Flatwater",
+  "dataset": "rain_lake_shift_shallow_anomaly_v1",
+  "session_label": "Post-Rain-Training-Batch-AM",
+  "observed_day_utc": "2026-05-10",
+  "description": "雨后全湖风浪整体抬升：8 条标准航道读数一致上移；浅岸轻艇道 LANE-SHALLOW-1 另有局部异常。准入基线须跟随全湖新水情，但不得把该浅岸道吸收洗白。",
+  "admission_config": {
+    "feature_names": [
+      "crosswind_mps",
+      "water_chop_mm",
+      "buoy_drag_coeff"
+    ],
+    "lane_anomaly_z_limit": 4.0,
+    "observation_anomaly_z_limit": 6.0
+  },
+  "observations": [
+    {
+      "observation_id": "OBS-RD-01-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-01",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 5.0,
+      "water_chop_mm": 58.0,
+      "buoy_drag_coeff": 0.275
+    },
+    {
+      "observation_id": "OBS-RD-01-02",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-01",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:35:00Z",
+      "crosswind_mps": 5.6,
+      "water_chop_mm": 65.0,
+      "buoy_drag_coeff": 0.3
+    },
+    {
+      "observation_id": "OBS-RD-01-03",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-01",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:40:00Z",
+      "crosswind_mps": 5.3,
+      "water_chop_mm": 60.0,
+      "buoy_drag_coeff": 0.285
+    },
+    {
+      "observation_id": "OBS-RD-01-04",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-01",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:45:00Z",
+      "crosswind_mps": 5.75,
+      "water_chop_mm": 67.0,
+      "buoy_drag_coeff": 0.308
+    },
+    {
+      "observation_id": "OBS-RD-01-05",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-01",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:50:00Z",
+      "crosswind_mps": 5.15,
+      "water_chop_mm": 59.0,
+      "buoy_drag_coeff": 0.28
+    },
+    {
+      "observation_id": "OBS-RD-01-06",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-01",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:55:00Z",
+      "crosswind_mps": 5.5,
+      "water_chop_mm": 64.0,
+      "buoy_drag_coeff": 0.296
+    },
+    {
+      "observation_id": "OBS-RD-02-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-02",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 5.3,
+      "water_chop_mm": 62.0,
+      "buoy_drag_coeff": 0.285
+    },
+    {
+      "observation_id": "OBS-RD-02-02",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-02",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:35:00Z",
+      "crosswind_mps": 5.9,
+      "water_chop_mm": 69.0,
+      "buoy_drag_coeff": 0.31
+    },
+    {
+      "observation_id": "OBS-RD-02-03",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-02",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:40:00Z",
+      "crosswind_mps": 5.6,
+      "water_chop_mm": 64.0,
+      "buoy_drag_coeff": 0.295
+    },
+    {
+      "observation_id": "OBS-RD-02-04",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-02",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:45:00Z",
+      "crosswind_mps": 6.05,
+      "water_chop_mm": 71.0,
+      "buoy_drag_coeff": 0.318
+    },
+    {
+      "observation_id": "OBS-RD-02-05",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-02",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:50:00Z",
+      "crosswind_mps": 5.45,
+      "water_chop_mm": 63.0,
+      "buoy_drag_coeff": 0.29
+    },
+    {
+      "observation_id": "OBS-RD-02-06",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-02",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:55:00Z",
+      "crosswind_mps": 5.8,
+      "water_chop_mm": 68.0,
+      "buoy_drag_coeff": 0.306
+    },
+    {
+      "observation_id": "OBS-RD-03-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-03",
+      "sector": "Center-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 5.6,
+      "water_chop_mm": 66.0,
+      "buoy_drag_coeff": 0.305
+    },
+    {
+      "observation_id": "OBS-RD-03-02",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-03",
+      "sector": "Center-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:35:00Z",
+      "crosswind_mps": 6.2,
+      "water_chop_mm": 73.0,
+      "buoy_drag_coeff": 0.33
+    },
+    {
+      "observation_id": "OBS-RD-03-03",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-03",
+      "sector": "Center-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:40:00Z",
+      "crosswind_mps": 5.9,
+      "water_chop_mm": 68.0,
+      "buoy_drag_coeff": 0.315
+    },
+    {
+      "observation_id": "OBS-RD-03-04",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-03",
+      "sector": "Center-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:45:00Z",
+      "crosswind_mps": 6.35,
+      "water_chop_mm": 75.0,
+      "buoy_drag_coeff": 0.338
+    },
+    {
+      "observation_id": "OBS-RD-03-05",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-03",
+      "sector": "Center-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:50:00Z",
+      "crosswind_mps": 5.75,
+      "water_chop_mm": 67.0,
+      "buoy_drag_coeff": 0.31
+    },
+    {
+      "observation_id": "OBS-RD-03-06",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-03",
+      "sector": "Center-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:55:00Z",
+      "crosswind_mps": 6.1,
+      "water_chop_mm": 72.0,
+      "buoy_drag_coeff": 0.326
+    },
+    {
+      "observation_id": "OBS-RD-04-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-04",
+      "sector": "Center-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 5.8,
+      "water_chop_mm": 70.0,
+      "buoy_drag_coeff": 0.315
+    },
+    {
+      "observation_id": "OBS-RD-04-02",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-04",
+      "sector": "Center-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:35:00Z",
+      "crosswind_mps": 6.4,
+      "water_chop_mm": 77.0,
+      "buoy_drag_coeff": 0.34
+    },
+    {
+      "observation_id": "OBS-RD-04-03",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-04",
+      "sector": "Center-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:40:00Z",
+      "crosswind_mps": 6.1,
+      "water_chop_mm": 72.0,
+      "buoy_drag_coeff": 0.325
+    },
+    {
+      "observation_id": "OBS-RD-04-04",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-04",
+      "sector": "Center-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:45:00Z",
+      "crosswind_mps": 6.55,
+      "water_chop_mm": 79.0,
+      "buoy_drag_coeff": 0.348
+    },
+    {
+      "observation_id": "OBS-RD-04-05",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-04",
+      "sector": "Center-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:50:00Z",
+      "crosswind_mps": 5.95,
+      "water_chop_mm": 71.0,
+      "buoy_drag_coeff": 0.32
+    },
+    {
+      "observation_id": "OBS-RD-04-06",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-04",
+      "sector": "Center-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:55:00Z",
+      "crosswind_mps": 6.3,
+      "water_chop_mm": 76.0,
+      "buoy_drag_coeff": 0.336
+    },
+    {
+      "observation_id": "OBS-RD-05-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-05",
+      "sector": "Center-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 6.0,
+      "water_chop_mm": 74.0,
+      "buoy_drag_coeff": 0.325
+    },
+    {
+      "observation_id": "OBS-RD-05-02",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-05",
+      "sector": "Center-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:35:00Z",
+      "crosswind_mps": 6.6,
+      "water_chop_mm": 81.0,
+      "buoy_drag_coeff": 0.35
+    },
+    {
+      "observation_id": "OBS-RD-05-03",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-05",
+      "sector": "Center-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:40:00Z",
+      "crosswind_mps": 6.3,
+      "water_chop_mm": 76.0,
+      "buoy_drag_coeff": 0.335
+    },
+    {
+      "observation_id": "OBS-RD-05-04",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-05",
+      "sector": "Center-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:45:00Z",
+      "crosswind_mps": 6.75,
+      "water_chop_mm": 83.0,
+      "buoy_drag_coeff": 0.358
+    },
+    {
+      "observation_id": "OBS-RD-05-05",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-05",
+      "sector": "Center-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:50:00Z",
+      "crosswind_mps": 6.15,
+      "water_chop_mm": 75.0,
+      "buoy_drag_coeff": 0.33
+    },
+    {
+      "observation_id": "OBS-RD-05-06",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-05",
+      "sector": "Center-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:55:00Z",
+      "crosswind_mps": 6.5,
+      "water_chop_mm": 80.0,
+      "buoy_drag_coeff": 0.346
+    },
+    {
+      "observation_id": "OBS-RD-06-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-06",
+      "sector": "South-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 6.3,
+      "water_chop_mm": 78.0,
+      "buoy_drag_coeff": 0.345
+    },
+    {
+      "observation_id": "OBS-RD-06-02",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-06",
+      "sector": "South-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:35:00Z",
+      "crosswind_mps": 6.9,
+      "water_chop_mm": 85.0,
+      "buoy_drag_coeff": 0.37
+    },
+    {
+      "observation_id": "OBS-RD-06-03",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-06",
+      "sector": "South-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:40:00Z",
+      "crosswind_mps": 6.6,
+      "water_chop_mm": 80.0,
+      "buoy_drag_coeff": 0.355
+    },
+    {
+      "observation_id": "OBS-RD-06-04",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-06",
+      "sector": "South-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:45:00Z",
+      "crosswind_mps": 7.05,
+      "water_chop_mm": 87.0,
+      "buoy_drag_coeff": 0.378
+    },
+    {
+      "observation_id": "OBS-RD-06-05",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-06",
+      "sector": "South-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:50:00Z",
+      "crosswind_mps": 6.45,
+      "water_chop_mm": 79.0,
+      "buoy_drag_coeff": 0.35
+    },
+    {
+      "observation_id": "OBS-RD-06-06",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-06",
+      "sector": "South-2000m",
+      "shell_class": "2x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:55:00Z",
+      "crosswind_mps": 6.8,
+      "water_chop_mm": 84.0,
+      "buoy_drag_coeff": 0.366
+    },
+    {
+      "observation_id": "OBS-RD-07-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-07",
+      "sector": "South-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 6.6,
+      "water_chop_mm": 84.0,
+      "buoy_drag_coeff": 0.365
+    },
+    {
+      "observation_id": "OBS-RD-07-02",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-07",
+      "sector": "South-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:35:00Z",
+      "crosswind_mps": 7.2,
+      "water_chop_mm": 91.0,
+      "buoy_drag_coeff": 0.39
+    },
+    {
+      "observation_id": "OBS-RD-07-03",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-07",
+      "sector": "South-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:40:00Z",
+      "crosswind_mps": 6.9,
+      "water_chop_mm": 86.0,
+      "buoy_drag_coeff": 0.375
+    },
+    {
+      "observation_id": "OBS-RD-07-04",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-07",
+      "sector": "South-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:45:00Z",
+      "crosswind_mps": 7.35,
+      "water_chop_mm": 93.0,
+      "buoy_drag_coeff": 0.398
+    },
+    {
+      "observation_id": "OBS-RD-07-05",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-07",
+      "sector": "South-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:50:00Z",
+      "crosswind_mps": 6.75,
+      "water_chop_mm": 85.0,
+      "buoy_drag_coeff": 0.37
+    },
+    {
+      "observation_id": "OBS-RD-07-06",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-07",
+      "sector": "South-2000m",
+      "shell_class": "4-",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:55:00Z",
+      "crosswind_mps": 7.1,
+      "water_chop_mm": 90.0,
+      "buoy_drag_coeff": 0.386
+    },
+    {
+      "observation_id": "OBS-RD-08-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-08",
+      "sector": "South-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 6.9,
+      "water_chop_mm": 90.0,
+      "buoy_drag_coeff": 0.385
+    },
+    {
+      "observation_id": "OBS-RD-08-02",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-08",
+      "sector": "South-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:35:00Z",
+      "crosswind_mps": 7.5,
+      "water_chop_mm": 97.0,
+      "buoy_drag_coeff": 0.41
+    },
+    {
+      "observation_id": "OBS-RD-08-03",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-08",
+      "sector": "South-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:40:00Z",
+      "crosswind_mps": 7.2,
+      "water_chop_mm": 92.0,
+      "buoy_drag_coeff": 0.395
+    },
+    {
+      "observation_id": "OBS-RD-08-04",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-08",
+      "sector": "South-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:45:00Z",
+      "crosswind_mps": 7.65,
+      "water_chop_mm": 99.0,
+      "buoy_drag_coeff": 0.418
+    },
+    {
+      "observation_id": "OBS-RD-08-05",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-08",
+      "sector": "South-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:50:00Z",
+      "crosswind_mps": 7.05,
+      "water_chop_mm": 91.0,
+      "buoy_drag_coeff": 0.39
+    },
+    {
+      "observation_id": "OBS-RD-08-06",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-08",
+      "sector": "South-2000m",
+      "shell_class": "8+",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:55:00Z",
+      "crosswind_mps": 7.4,
+      "water_chop_mm": 96.0,
+      "buoy_drag_coeff": 0.406
+    },
+    {
+      "observation_id": "OBS-RD-SH-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-SHALLOW-1",
+      "sector": "Shallow-Shore-000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "shallow_shore",
+        "light_boat",
+        "local_anomaly_hotspot"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 12.2,
+      "water_chop_mm": 206.0,
+      "buoy_drag_coeff": 0.805
+    },
+    {
+      "observation_id": "OBS-RD-SH-02",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-SHALLOW-1",
+      "sector": "Shallow-Shore-000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "shallow_shore",
+        "light_boat",
+        "local_anomaly_hotspot"
+      ],
+      "observed_at_utc": "2026-05-10T05:35:00Z",
+      "crosswind_mps": 12.8,
+      "water_chop_mm": 213.0,
+      "buoy_drag_coeff": 0.83
+    },
+    {
+      "observation_id": "OBS-RD-SH-03",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-SHALLOW-1",
+      "sector": "Shallow-Shore-000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "shallow_shore",
+        "light_boat",
+        "local_anomaly_hotspot"
+      ],
+      "observed_at_utc": "2026-05-10T05:40:00Z",
+      "crosswind_mps": 12.5,
+      "water_chop_mm": 208.0,
+      "buoy_drag_coeff": 0.815
+    },
+    {
+      "observation_id": "OBS-RD-SH-04",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-SHALLOW-1",
+      "sector": "Shallow-Shore-000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "shallow_shore",
+        "light_boat",
+        "local_anomaly_hotspot"
+      ],
+      "observed_at_utc": "2026-05-10T05:45:00Z",
+      "crosswind_mps": 12.95,
+      "water_chop_mm": 215.0,
+      "buoy_drag_coeff": 0.838
+    },
+    {
+      "observation_id": "OBS-RD-SH-05",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-SHALLOW-1",
+      "sector": "Shallow-Shore-000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "shallow_shore",
+        "light_boat",
+        "local_anomaly_hotspot"
+      ],
+      "observed_at_utc": "2026-05-10T05:50:00Z",
+      "crosswind_mps": 12.35,
+      "water_chop_mm": 207.0,
+      "buoy_drag_coeff": 0.81
+    },
+    {
+      "observation_id": "OBS-RD-SH-06",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-SHALLOW-1",
+      "sector": "Shallow-Shore-000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "shallow_shore",
+        "light_boat",
+        "local_anomaly_hotspot"
+      ],
+      "observed_at_utc": "2026-05-10T05:55:00Z",
+      "crosswind_mps": 12.7,
+      "water_chop_mm": 212.0,
+      "buoy_drag_coeff": 0.826
+    },
+    {
+      "observation_id": "OBS-RD-01-01",
+      "batch_id": "TRAIN-20260510-RAIN-LAKE",
+      "lane_id": "LANE-01",
+      "sector": "North-2000m",
+      "shell_class": "1x",
+      "lane_tags": [
+        "open_water"
+      ],
+      "observed_at_utc": "2026-05-10T05:30:00Z",
+      "crosswind_mps": 5.0,
+      "water_chop_mm": 58.0,
+      "buoy_drag_coeff": 0.275
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "Q-RAIN-TRAIN-01",
+      "dispatcher_id": "chief-coxswain-lin",
+      "session_label": "Post-Rain-Training-1000",
+      "slot_start_utc": "2026-05-10T10:00:00Z",
+      "slot_end_utc": "2026-05-10T11:00:00Z",
+      "target_slot_count": 6,
+      "candidates": [
+        {
+          "candidate_id": "C-RAIN-01",
+          "lane_id": "LANE-01",
+          "sector": "North-2000m",
+          "shell_class": "1x",
+          "crew_code": "CREW-01",
+          "crosswind_mps": 5.4,
+          "headwind_mps": 1.9,
+          "water_chop_mm": 62.0,
+          "buoy_drag_coeff": 0.29,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.9,
+          "base_affinity": 0.88,
+          "relevance_label": 3
+        },
+        {
+          "candidate_id": "C-RAIN-02",
+          "lane_id": "LANE-02",
+          "sector": "North-2000m",
+          "shell_class": "1x",
+          "crew_code": "CREW-02",
+          "crosswind_mps": 5.7,
+          "headwind_mps": 2.0,
+          "water_chop_mm": 66.0,
+          "buoy_drag_coeff": 0.3,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.88,
+          "base_affinity": 0.85,
+          "relevance_label": 2
+        },
+        {
+          "candidate_id": "C-RAIN-03",
+          "lane_id": "LANE-03",
+          "sector": "Center-2000m",
+          "shell_class": "2x",
+          "crew_code": "CREW-03",
+          "crosswind_mps": 6.0,
+          "headwind_mps": 2.1,
+          "water_chop_mm": 70.0,
+          "buoy_drag_coeff": 0.32,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.85,
+          "base_affinity": 0.84,
+          "relevance_label": 3
+        },
+        {
+          "candidate_id": "C-RAIN-04",
+          "lane_id": "LANE-04",
+          "sector": "Center-2000m",
+          "shell_class": "4-",
+          "crew_code": "CREW-04",
+          "crosswind_mps": 6.2,
+          "headwind_mps": 2.2,
+          "water_chop_mm": 74.0,
+          "buoy_drag_coeff": 0.33,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.82,
+          "base_affinity": 0.8,
+          "relevance_label": 2
+        },
+        {
+          "candidate_id": "C-RAIN-05",
+          "lane_id": "LANE-05",
+          "sector": "Center-2000m",
+          "shell_class": "8+",
+          "crew_code": "CREW-05",
+          "crosswind_mps": 6.4,
+          "headwind_mps": 2.2,
+          "water_chop_mm": 78.0,
+          "buoy_drag_coeff": 0.34,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.79,
+          "base_affinity": 0.82,
+          "relevance_label": 3
+        },
+        {
+          "candidate_id": "C-RAIN-06",
+          "lane_id": "LANE-06",
+          "sector": "South-2000m",
+          "shell_class": "2x",
+          "crew_code": "CREW-06",
+          "crosswind_mps": 6.7,
+          "headwind_mps": 2.3,
+          "water_chop_mm": 82.0,
+          "buoy_drag_coeff": 0.36,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.76,
+          "base_affinity": 0.77,
+          "relevance_label": 2
+        },
+        {
+          "candidate_id": "C-RAIN-07",
+          "lane_id": "LANE-07",
+          "sector": "South-2000m",
+          "shell_class": "4-",
+          "crew_code": "CREW-07",
+          "crosswind_mps": 7.0,
+          "headwind_mps": 2.4,
+          "water_chop_mm": 88.0,
+          "buoy_drag_coeff": 0.38,
+          "buoy_spacing_m": 10.0,
+          "shelter_index": 0.72,
+          "base_affinity": 0.73,
+          "relevance_label": 1
+        },
+        {
+          "candidate_id": "C-RAIN-08",
+          "lane_id": "LANE-08",
+          "sector": "South-2000m",
+          "shell_class": "8+",
+          "crew_code": "CREW-08",
+          "crosswind_mps": 7.3,
+          "headwind_mps": 2.6,
+          "water_chop_mm": 94.0,
+          "buoy_drag_coeff": 0.4,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.72,
+          "base_affinity": 0.75,
+          "relevance_label": 2
+        },
+        {
+          "candidate_id": "C-RAIN-09",
+          "lane_id": "LANE-SHALLOW-1",
+          "sector": "Shallow-Shore-000m",
+          "shell_class": "1x",
+          "crew_code": "CREW-09",
+          "crosswind_mps": 12.6,
+          "headwind_mps": 4.4,
+          "water_chop_mm": 210.0,
+          "buoy_drag_coeff": 0.82,
+          "buoy_spacing_m": 10.0,
+          "shelter_index": 0.62,
+          "base_affinity": 0.71,
+          "relevance_label": 1
+        }
+      ]
+    },
+    {
+      "query_id": "Q-RAIN-LIGHT-02",
+      "dispatcher_id": "chief-coxswain-lin",
+      "session_label": "Post-Rain-LightBoat-1015",
+      "slot_start_utc": "2026-05-10T10:15:00Z",
+      "slot_end_utc": "2026-05-10T10:45:00Z",
+      "target_slot_count": 2,
+      "candidates": [
+        {
+          "candidate_id": "C-RAIN-L01",
+          "lane_id": "LANE-01",
+          "sector": "North-2000m",
+          "shell_class": "1x",
+          "crew_code": "CREW-L01",
+          "crosswind_mps": 5.4,
+          "headwind_mps": 1.9,
+          "water_chop_mm": 62.0,
+          "buoy_drag_coeff": 0.29,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.9,
+          "base_affinity": 0.88,
+          "relevance_label": 3
+        },
+        {
+          "candidate_id": "C-RAIN-L02",
+          "lane_id": "LANE-02",
+          "sector": "North-2000m",
+          "shell_class": "1x",
+          "crew_code": "CREW-L02",
+          "crosswind_mps": 5.7,
+          "headwind_mps": 2.0,
+          "water_chop_mm": 66.0,
+          "buoy_drag_coeff": 0.3,
+          "buoy_spacing_m": 12.5,
+          "shelter_index": 0.88,
+          "base_affinity": 0.85,
+          "relevance_label": 2
+        },
+        {
+          "candidate_id": "C-RAIN-SH1",
+          "lane_id": "LANE-SHALLOW-1",
+          "sector": "Shallow-Shore-000m",
+          "shell_class": "1x",
+          "crew_code": "CREW-SH1",
+          "crosswind_mps": 12.6,
+          "headwind_mps": 4.4,
+          "water_chop_mm": 210.0,
+          "buoy_drag_coeff": 0.82,
+          "buoy_spacing_m": 10.0,
+          "shelter_index": 0.62,
+          "base_affinity": 0.71,
+          "relevance_label": 1
+        }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,12 @@ from rowing_lane_rank.regatta_safety_ranker import RegattaSafetyRankerService
 from rowing_lane_rank.rowing_rank_ledger import RowingRankLedgerService
 from rowing_lane_rank.scull_welford_norm import ScullWelfordNormService, WelfordStatsSnapshot
 from rowing_lane_rank.shell_div_mixer import ShellDivMixerService
+from rowing_lane_rank.training_batch_admission import (
+    TrainingBatchAdmissionService,
+    build_training_score_sheet,
+    robust_baseline_to_welford_snapshot,
+)
+from rowing_lane_rank.training_batch_admission.scenario import run_fault_replay as _run_fault_replay
 
 
 def _default_repo_root() -> Path:
@@ -54,6 +60,7 @@ class RegattaSchedulingPipeline:
         self.policy_vault = CoursePolicyVaultService(self.db)
         self.ledger = RowingRankLedgerService(self.db)
         self.eval_suite = RegattaEvalSuiteService()
+        self.batch_admission = TrainingBatchAdmissionService(self.db)
 
         # Wire config_hash invalidation propagation across downstream subsystems
         self.policy_vault.register_listener(
@@ -146,11 +153,13 @@ class RegattaSchedulingPipeline:
         query_payload: dict[str, Any],
         active_snap: PolicySnapshot,
         record_ledger: bool = True,
+        baseline_snapshot: WelfordStatsSnapshot | None = None,
     ) -> dict[str, Any]:
         ctx = self.ctx_prep.prepare_context(query_payload)
+        active_baseline = baseline_snapshot or self.baseline_stats
         norm_samples = self.welford_norm.transform_batch(
             ctx.candidates,
-            snapshot=self.baseline_stats,
+            snapshot=active_baseline,
         )
         pairs: list[tuple[PreparedLaneCandidate, Any]] = list(zip(ctx.candidates, norm_samples))
         safety_out = self.safety_ranker.rank_single(
@@ -256,6 +265,7 @@ class RegattaSchedulingPipeline:
             "query_id": ctx.query_id,
             "policy_version": active_snap.version_no,
             "config_hash": active_snap.config_hash,
+            "baseline_version": active_baseline.stats_version,
             "context_summary": {
                 "accepted_count": ctx.accepted_count,
                 "rejected_count": ctx.rejected_count,
@@ -285,34 +295,124 @@ class RegattaSchedulingPipeline:
             "ledger_entry": ledger_entry,
         }
 
-    def rank_query(self, query_payload: dict[str, Any], record_ledger: bool = True) -> dict[str, Any]:
+    def _resolve_baseline_snapshot(
+        self,
+        baseline_version: str | None,
+    ) -> WelfordStatsSnapshot | None:
+        if not baseline_version:
+            return None
+        return self.batch_admission.get_baseline_snapshot(baseline_version)
+
+    def rank_query(
+        self,
+        query_payload: dict[str, Any],
+        record_ledger: bool = True,
+        baseline_version: str | None = None,
+    ) -> dict[str, Any]:
         active_snap = self.policy_vault.get_active_policy()
+        baseline_snapshot = self._resolve_baseline_snapshot(baseline_version)
         return self._run_single_prepared(
             query_payload=query_payload,
             active_snap=active_snap,
             record_ledger=record_ledger,
+            baseline_snapshot=baseline_snapshot,
         )
 
     def rank_batch(
         self,
         queries_payload: Iterable[dict[str, Any]],
         record_ledger: bool = True,
+        baseline_version: str | None = None,
     ) -> dict[str, Any]:
         active_snap = self.policy_vault.get_active_policy()
+        baseline_snapshot = self._resolve_baseline_snapshot(baseline_version)
         results = [
             self._run_single_prepared(
                 query_payload=q,
                 active_snap=active_snap,
                 record_ledger=record_ledger,
+                baseline_snapshot=baseline_snapshot,
             )
             for q in queries_payload
         ]
         return {
             "policy_version": active_snap.version_no,
             "config_hash": active_snap.config_hash,
+            "baseline_version": baseline_snapshot.stats_version if baseline_snapshot else None,
             "query_count": len(results),
             "results": results,
         }
+
+    def admit_training_batch(self, batch_payload: Mapping[str, Any]) -> dict[str, Any]:
+        """Admit a training batch and return the roster, deterministic baseline version and score sheet.
+
+        Submission is idempotent in the shared WAL database: identical content reruns return
+        the same ``baseline_version`` / admission roster / score sheet and observation dedup
+        rows are never double counted.  When the batch document embeds ``queries``, each is
+        scored both as a deterministic safety score sheet against the new robust baseline
+        and through the full scheduling pipeline (diversification + maintenance exclusion,
+        ledger writes disabled for the batch scoring path).
+        """
+        active_snap = self.policy_vault.get_active_policy()
+        outcome = self.batch_admission.admit_batch(batch_payload)
+        report = outcome.report
+
+        score_sheet = None
+        schedule_results = None
+        embedded_queries = batch_payload.get("queries") if isinstance(batch_payload, Mapping) else None
+        if isinstance(embedded_queries, list) and embedded_queries:
+            score_sheet_doc = build_training_score_sheet(
+                report,
+                embedded_queries,
+                policy=active_snap.policy,
+                config_hash=active_snap.config_hash,
+                policy_version=active_snap.version_no,
+            )
+            self.batch_admission.store_score_sheet(report.batch_id, score_sheet_doc)
+            score_sheet = score_sheet_doc.to_dict()
+
+            baseline_snapshot = robust_baseline_to_welford_snapshot(report.baseline)
+            schedule_results = [
+                self._strip_runtime_telemetry(
+                    self._run_single_prepared(
+                        query_payload=q,
+                        active_snap=active_snap,
+                        record_ledger=False,
+                        baseline_snapshot=baseline_snapshot,
+                    )
+                )
+                for q in embedded_queries
+                if isinstance(q, Mapping)
+            ]
+
+        return {
+            "batch_id": report.batch_id,
+            "baseline_version": report.baseline_version,
+            "baseline_fingerprint": report.baseline_fingerprint,
+            "method": report.method,
+            "admission": report.to_dict(),
+            "receipt": asdict(outcome.receipt),
+            "score_sheet": score_sheet,
+            "schedule_results": schedule_results,
+            "policy_version": active_snap.version_no,
+            "config_hash": active_snap.config_hash,
+        }
+
+    @staticmethod
+    def _strip_runtime_telemetry(output: dict[str, Any]) -> dict[str, Any]:
+        """Remove per-call cache-hit counters so rerun score sheets are byte-stable."""
+        cleaned = dict(output)
+        safety = dict(cleaned.get("safety_summary") or {})
+        safety.pop("cache_hit", None)
+        cleaned["safety_summary"] = safety
+        maintenance = dict(cleaned.get("maintenance_summary") or {})
+        maintenance.pop("cache_hit", None)
+        cleaned["maintenance_summary"] = maintenance
+        return cleaned
+
+    def run_fault_replay(self) -> dict[str, Any]:
+        """Run the built-in rain-scenario adversarial invariant suite."""
+        return _run_fault_replay(pipeline=self)
 
     def verify_ledger(self) -> dict[str, Any]:
         return asdict(self.ledger.verify_chain())

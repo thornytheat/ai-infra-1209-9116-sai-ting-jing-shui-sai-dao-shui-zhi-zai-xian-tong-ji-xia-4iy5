@@ -53,6 +53,35 @@ $$p_i = \exp(z'_i - \text{LogSumExp}(z'))$$
 - $\text{MRR}$：首个相关航道倒数排名的均值。
 - $\text{ILD}$（艇型列表内多样性）：排序列表相邻及成对航道中不同 `shell_class` 的成对比例，并核验最大连续同艇型连片长度。
 
+### 2.5 训练批次准入与稳健基准版本 (`training_batch_admission`)
+
+面向“雨后全湖风浪抬升 + 浅岸轻艇道局部异常”场景，为每个训练批次产出**准入名单**与**内容寻址基准版本**。
+
+**观测身份与幂等去重**
+- 每条浮标观测可带 `observation_id`；内容身份为 `tba-content-v2` 紧凑摘要（字段长度前缀 + 特征值原生 double 打包 + SHA-256）。无 `observation_id` 时以 `OBS-<content_hash前16位>` 为键。
+- 批次内相同内容身份的重复行计 `DUPLICATE_OBSERVATION`，只保留首条；持久化层 `training_observation_dedup.content_hash` 为主键 `INSERT OR IGNORE`，跨批/跨进程重复补传不重复计入。
+- 批次身份：显式 `batch_id` 优先，否则由配置 + 有序内容摘要派生 `BATCH-<fp16>`；`training_batch_registry` 以 `batch_id` 与 `batch_fingerprint` 双查找识别重放，重放返回同一报告/版本且 `receipt.replayed=true`。
+
+**稳健湖况共识（仿射不变）**
+对每个特征 $f$ 的全部唯一有效观测计算中位数 $c_f=\operatorname{med}(x)$、MAD $m_f=\operatorname{med}(|x-c_f|)$ 与高斯一致尺度
+$$s_f = 1.4826\,m_f,$$
+当 $s_f=0$ 时依次回退 IQR/$1.349$、平均绝对偏差；全常数特征取 $s_f=0$ 且 $z\equiv 0$。中位数/MAD 满足 $c(ax+b)=a\,c(x)+b$、$s(ax+b)=|a|\,s(x)$（$a>0$ 时即 $a\,s(x)$），故 robust-z
+$$z_{i,f}=\frac{x_{i,f}-c_f}{s_f}$$
+对**单位换算（乘正数）与整体平移（加常数）严格不变**，下游安全精排名次随之不变（容差 $<10^{-9}$）。
+
+**单道异常隔离（双门限）**
+1. 以全湖（全部唯一观测）稳健统计量计算每条观测的 $L_2$ robust-z $\rho_i=\sqrt{\sum_f z_{i,f}^2}$。
+2. 每道取该道观测的特征中位数构造道级共识偏差 $\rho_{\ell}=\sqrt{\sum_f ((c_{\ell,f}-c_f)/s_f)^2}$；当 $\rho_{\ell}>\tau_{\text{lane}}$（默认 `4.0`）时该道判 `LOCAL_LANE_ANOMALY`，本道全部观测不进入准入基线。
+3. 非异常道内 $\rho_i>\tau_{\text{obs}}$（默认 `6.0`）的单条尖峰计 `LOCAL_OBSERVATION_ANOMALY` 并剔除。
+4. 发布基准在**准入名单**上以同一稳健估计器重拟合，版本号
+$$\text{baseline\_version} = \text{``BL-''} + \operatorname{sha256}(\text{canonical}\{\text{method},\text{algorithm},\text{features},\text{config},\text{batch\_fingerprint},\text{admitted\_count},c,s\})[:16].$$
+被隔离道仍按发布基准打分，其大 $|z|$ 会被 `regatta_safety_ranker` 的 `OOD_EXTREME_HYDRO_STATE` 门限拦截——异常只影响本道，不会被当天水面“洗白”。
+
+**评分单与一致性**
+- `build_training_score_sheet` 将稳健基准适配为 `WelfordStatsSnapshot`（`mean=center`、`safe_std=scale`），复用 `RegattaSafetyRankerService` 输出确定性 `LaneScoreRow`（z、自由能、校准置信、OOD 原因、名次）。
+- 同批重跑/重复补传返回完全相同的 `admission`、`score_sheet`、`baseline_version` 与 `schedule_results`（运行期 `cache_hit` 遥测在批次评分投影中剔除）。
+- 十万条观测热路径 `run_admission_kernel` 为单趟累积 + C 级排序归约，无逐行 dataclass/JSON 开销；`cli bench` 对比常规多遍物化基线 `naive_canonical_baseline`，验收门限 `speedup >= 1.20`（单趟耗时低两成）且 `tracemalloc` 峰值内存比与隔离子进程 VmHWM 比均 `<= 1.5`。
+
 ## 3. 退化原因码与冲突错误码
 | 代码 | 模块 | 触发条件 |
 |---|---|---|
@@ -67,3 +96,11 @@ $$p_i = \exp(z'_i - \text{LogSumExp}(z'))$$
 | `STALE_POLICY_VERSION` | `course_policy_vault` | 提交或回滚的 `expected_version` 与当前生效版本不一致（HTTP 409） |
 | `LEDGER_CHAIN_TAMPERED` | `rowing_rank_ledger` | SHA-256 `prev_hash` 或 `entry_hash` 核验失败 |
 | `NO_RELEVANT_LABELS` | `regatta_eval_suite` | 查询相关标注集合为空 |
+| `DUPLICATE_OBSERVATION` | `training_batch_admission` | 批次内相同内容身份的重复浮标观测，仅首条计入 |
+| `NON_FINITE_FEATURE` / `MISSING_FEATURE` | `training_batch_admission` | 训练观测特征为 NaN/Inf/布尔或缺失 |
+| `INVALID_LANE_ID` / `INVALID_OBSERVATION_PAYLOAD` | `training_batch_admission` | 观测行缺少 `lane_id` 或不是 JSON 对象 |
+| `LOCAL_LANE_ANOMALY` | `training_batch_admission` | 道级 robust-z 共识超门限，单道局部异常隔离，本道不进入准入基线 |
+| `LOCAL_OBSERVATION_ANOMALY` | `training_batch_admission` | 非异常道内单条观测 robust L2-z 超观测门限 |
+| `MISSING_OBSERVATIONS` / `NO_ADMITTED_OBSERVATIONS` | `training_batch_admission` | 批次无有效唯一观测，或全部被门限剔除 |
+| `UNKNOWN_BASELINE_VERSION` | `training_batch_admission` / `pipeline` | `rank --baseline-version` 引用的 `BL-` 版本/批次在版本库中不存在 |
+| `INVALID_ADMISSION_CONFIG` | `training_batch_admission` | 准入门限/特征列表配置非法（非正数、空特征等） |

@@ -25,6 +25,8 @@ from rowing_lane_rank.regatta_safety_ranker import SafetyRankerError
 from rowing_lane_rank.rowing_rank_ledger import LedgerError
 from rowing_lane_rank.scull_welford_norm import WelfordNormError
 from rowing_lane_rank.shell_div_mixer import ShellDiversityError
+from rowing_lane_rank.training_batch_admission import TrainingBatchError
+from rowing_lane_rank.training_batch_admission.benchmark import build_cli_bench_report
 
 
 ROUTE_INVENTORY: tuple[dict[str, str], ...] = (
@@ -39,6 +41,10 @@ ROUTE_INVENTORY: tuple[dict[str, str], ...] = (
     {"method": "GET", "path": "/api/ledger/verify", "summary": "Verify SHA-256 hash-chain integrity"},
     {"method": "POST", "path": "/api/ledger/export", "summary": "Atomically export ledger JSON"},
     {"method": "POST", "path": "/api/eval/run", "summary": "Run offline regatta_eval_suite benchmark"},
+    {"method": "POST", "path": "/api/training/batches/admit", "summary": "Admit a training batch: roster, baseline version, score sheet"},
+    {"method": "GET", "path": "/api/training/batches/{batch_id_or_version}", "summary": "Fetch a stored batch admission report"},
+    {"method": "POST", "path": "/api/training/fuzz", "summary": "Replay rain-scenario invariant and idempotency checks"},
+    {"method": "POST", "path": "/api/training/bench", "summary": "Run 100k-observation admission performance benchmark"},
 )
 
 
@@ -99,6 +105,19 @@ class RowingRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.OK, asdict(snap))
             elif path == "/api/ledger/verify":
                 self._send_json(HTTPStatus.OK, self.server.pipeline.verify_ledger())
+            elif path.startswith("/api/training/batches/"):
+                batch_ref = path[len("/api/training/batches/"):].strip("/")
+                report = self.server.pipeline.batch_admission.get_stored_report(batch_ref)
+                if report is None:
+                    self._send_json(
+                        HTTPStatus.NOT_FOUND,
+                        {
+                            "error": "UNKNOWN_BASELINE_VERSION",
+                            "detail": f"No stored training batch matches '{batch_ref}'",
+                        },
+                    )
+                else:
+                    self._send_json(HTTPStatus.OK, report.to_dict())
             else:
                 self._send_json(
                     HTTPStatus.NOT_FOUND,
@@ -175,6 +194,19 @@ class RowingRequestHandler(BaseHTTPRequestHandler):
                 else:
                     bench_doc = body
                 self._send_json(HTTPStatus.OK, self.server.pipeline.evaluate_benchmark(bench_doc))
+            elif path in ("/api/training/batches/admit", "/api/batches/admit"):
+                self._send_json(HTTPStatus.OK, self.server.pipeline.admit_training_batch(body))
+            elif path == "/api/training/fuzz":
+                replay = self.server.pipeline.run_fault_replay()
+                status = HTTPStatus.OK if replay.get("all_passed") else HTTPStatus.UNPROCESSABLE_ENTITY
+                self._send_json(status, replay)
+            elif path == "/api/training/bench":
+                metrics = build_cli_bench_report(
+                    observations=int(body.get("observations", 100_000)),
+                    lanes=int(body.get("lanes", 12)),
+                    seed=int(body.get("seed", 20261208)),
+                )
+                self._send_json(HTTPStatus.OK, metrics)
             else:
                 self._send_json(
                     HTTPStatus.NOT_FOUND,
@@ -200,6 +232,7 @@ class RowingRequestHandler(BaseHTTPRequestHandler):
             AlgaeMaintError,
             LedgerError,
             EvalSuiteError,
+            TrainingBatchError,
         ) as exc:
             self._send_json(
                 HTTPStatus.UNPROCESSABLE_ENTITY,

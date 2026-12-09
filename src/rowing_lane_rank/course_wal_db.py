@@ -73,6 +73,39 @@ class CourseWalDatabase:
         payload_digest TEXT NOT NULL,
         payload_json TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS training_batch_registry (
+        batch_id TEXT PRIMARY KEY,
+        batch_fingerprint TEXT NOT NULL,
+        baseline_version TEXT NOT NULL,
+        method TEXT NOT NULL,
+        report_json TEXT NOT NULL,
+        score_sheet_json TEXT,
+        raw_received_count INTEGER NOT NULL DEFAULT 0,
+        unique_count INTEGER NOT NULL DEFAULT 0,
+        admitted_count INTEGER NOT NULL DEFAULT 0,
+        excluded_count INTEGER NOT NULL DEFAULT 0,
+        upload_count INTEGER NOT NULL DEFAULT 1,
+        first_seen_at_utc TEXT NOT NULL,
+        last_seen_at_utc TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS training_observation_dedup (
+        content_hash TEXT PRIMARY KEY,
+        observation_key TEXT NOT NULL,
+        lane_id TEXT NOT NULL,
+        first_batch_id TEXT NOT NULL,
+        first_seen_at_utc TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS training_batch_upload_log (
+        upload_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        batch_id TEXT NOT NULL,
+        batch_fingerprint TEXT NOT NULL,
+        baseline_version TEXT NOT NULL,
+        received_rows INTEGER NOT NULL,
+        new_observations INTEGER NOT NULL,
+        duplicate_observations INTEGER NOT NULL,
+        replayed INTEGER NOT NULL,
+        uploaded_at_utc TEXT NOT NULL
+    );
     """
 
     def __init__(self, db_path: str | Path) -> None:
